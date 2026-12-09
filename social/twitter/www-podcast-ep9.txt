@@ -1,0 +1,8 @@
+Episode 9 of the Wednesday Web Wizards podcast with @gi0baro is out. 🎙️
+
+We talked about running agents unsupervised for 10 hours, GitHub token paranoia, becoming a CNA, and whether open source is still worth it when anyone can fork with an agent.
+
+---
+
+Watch the full episode here:
+https://www.youtube.com/watch?v=RBqY4-0YCyw
