@@ -1,0 +1,10 @@
+Episode 9 of the Wednesday Web Wizards podcast with Giovanni Barillari is out. 🎙️
+
+We started with running agents unsupervised for 10 hours, local inference, GitHub token paranoia, and Gio open-sourcing his 15-year-old Diplomacy web game.
+
+In the second half we got into becoming a CVE Numbering Authority, advance security notices for sponsors, and whether open source is still worth it when anyone can fork a project and let an agent make the changes.
+
+---
+
+Watch the full episode here:
+https://www.youtube.com/watch?v=RBqY4-0YCyw
