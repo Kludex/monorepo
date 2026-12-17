@@ -19,18 +19,17 @@ const projects = [
   <header class="mt-4 border-b border-line pb-10">
     <div class="flex flex-wrap items-center gap-3">
       <h1 class="font-display text-4xl font-bold tracking-tight sm:text-6xl">CVE coordination</h1>
-      <span class="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">Prospective CNA</span>
+      <span class="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">CNA-2026-0084</span>
     </div>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-      Public scope, reporting contact, disclosure policy, and advisory location for my CVE Numbering Authority
-      application.
+      Public scope, reporting contact, disclosure policy, and published advisories for my CVE Numbering Authority.
     </p>
   </header>
 
-  <aside class="callout mt-8" aria-label="CNA authorization notice">
+  <aside class="callout mt-8" aria-label="CNA authorization">
     <p class="leading-relaxed text-muted">
-      I am not yet a CVE Numbering Authority. I will only reserve, assign, or publish CVE IDs after authorization by
-      the CVE Program.
+      I am a CVE Numbering Authority (CNA), authorized by the CVE Program to assign CVE IDs and publish CVE records for
+      the projects in scope below.
     </p>
   </aside>
 
@@ -68,7 +67,7 @@ const projects = [
       </p>
     </section>
 
-    <section>
+    <section id="disclosure-policy">
       <h2>Disclosure policy</h2>
       <p>
         Reports are handled privately with the reporter and the affected project. I will validate the issue, identify
@@ -86,8 +85,8 @@ const projects = [
     <section id="advisories">
       <h2>Advisory location</h2>
       <p>
-        Formal advisories are published through the affected project's canonical public security-advisory page and will
-        be indexed here after disclosure. Published advisories will be readable without login.
+        Formal advisories are published through the affected project's canonical public security-advisory page and
+        indexed here after disclosure. Published advisories are readable without login.
       </p>
       <div id="advisory-list"><p><em>No published advisories are currently listed.</em></p></div>
     </section>
