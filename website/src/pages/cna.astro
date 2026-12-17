@@ -88,7 +88,98 @@ const projects = [
         Formal advisories are published through the affected project's canonical public security-advisory page and
         indexed here after disclosure. Published advisories are readable without login.
       </p>
-      <div id="advisory-list"><p><em>No published advisories are currently listed.</em></p></div>
+      <search id="advisory-filters" hidden class="my-5 flex flex-col gap-3 text-base sm:flex-row">
+        <div class="relative flex-1">
+          <input
+            id="advisory-search"
+            type="search"
+            placeholder="Search advisories"
+            aria-label="Search advisories"
+            aria-keyshortcuts="/"
+            autocomplete="off"
+            class="peer h-11 w-full rounded-lg border border-line bg-surface pr-11 pl-3 text-ink placeholder:text-muted"
+          />
+          <kbd
+            aria-hidden="true"
+            class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-line bg-paper px-2 py-0.5 font-mono text-xs text-muted peer-focus:hidden peer-[:not(:placeholder-shown)]:hidden pointer-coarse:hidden"
+            >/</kbd
+          >
+        </div>
+        <select
+          id="advisory-project"
+          aria-label="Filter by project"
+          class="h-11 rounded-lg border border-line bg-surface px-3 text-ink"
+        >
+          <option value="">All projects</option>
+          {projects.map(({ name }) => <option value={name.toLowerCase()}>{name}</option>)}
+        </select>
+      </search>
+      <div id="advisory-list" class="overflow-x-auto sm:[&_td:first-child]:whitespace-nowrap sm:[&_td:last-child]:whitespace-nowrap"><p><em>No published advisories are currently listed.</em></p></div>
+      <p id="advisory-status" role="status" class="mt-3 text-sm text-muted"></p>
     </section>
   </div>
 </Layout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("#advisory-filters")!;
+  const search = document.querySelector<HTMLInputElement>("#advisory-search")!;
+  const project = document.querySelector<HTMLSelectElement>("#advisory-project")!;
+  const status = document.querySelector<HTMLElement>("#advisory-status")!;
+  const table = document.querySelector<HTMLTableElement>("#advisory-list table");
+
+  if (table) {
+    const rows = [...table.tBodies[0].rows].map((element) => ({
+      element,
+      text: element.textContent!.toLowerCase(),
+      advisory: element.cells[1].querySelector("a")!.href.toLowerCase(),
+      projects: element.cells[2].textContent!.toLowerCase().split(", "),
+    }));
+
+    const apply = () => {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const { element, text, advisory, projects } of rows) {
+        const matches =
+          (!project.value || projects.includes(project.value)) &&
+          words.every((word) => text.includes(word) || advisory.includes(word));
+        element.hidden = !matches;
+        shown += Number(matches);
+      }
+      table.hidden = shown === 0;
+      const filtered = words.length > 0 || project.value !== "";
+      status.textContent = !filtered
+        ? ""
+        : shown === 0
+          ? "No published advisories match."
+          : `Showing ${shown} of ${rows.length} advisories.`;
+    };
+
+    filters.hidden = false;
+    search.addEventListener("input", apply);
+    project.addEventListener("change", apply);
+    search.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        search.value = "";
+        apply();
+        search.blur();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      const target = event.target as HTMLElement;
+      if (
+        event.key !== "/" ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        target.closest("input, select, textarea, [contenteditable]")
+      ) {
+        return;
+      }
+      event.preventDefault();
+      search.focus();
+      search.select();
+    });
+    // The browser can restore the fields on reload or back navigation.
+    window.addEventListener("pageshow", apply);
+  }
+</script>
