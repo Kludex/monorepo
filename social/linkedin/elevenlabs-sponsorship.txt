@@ -1,0 +1,9 @@
+ElevenLabs just started sponsoring my work on Starlette, Uvicorn and python-multipart! 🎉
+
+A lot of my time as a maintainer goes into security reports. Even when there's no vulnerability, I still need to reproduce the issue, understand what's happening and reply to the person who reported it.
+
+That work rarely shows up in the release notes. Thank you, ElevenLabs, for helping me make time for it.
+
+---
+
+https://elevenlabs.io/
